@@ -1,0 +1,732 @@
+
+<style>
+.portfolio-disclaimer{
+  position:sticky;top:0;z-index:9999;width:100%;
+  background:#7A1F1F;color:#ffffff;
+  font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;
+  padding:10px 16px;box-sizing:border-box;text-align:center;
+  border-bottom:3px solid #4a1212;
+}
+.portfolio-disclaimer strong{font-weight:700}
+.portfolio-disclaimer a{color:#ffffff;text-decoration:underline;font-weight:700}
+@media (max-width:640px){.portfolio-disclaimer{font-size:12px;padding:10px 12px}}
+
+.lp{font-family:var(--font-sans);color:var(--color-text-primary);}
+.lp-hdr{background:#1a0a08;padding:13px 17px 11px;display:flex;align-items:flex-start;justify-content:space-between;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;}
+.lp-org{font-size:10px;letter-spacing:.18em;color:#d85a30;font-family:var(--font-mono);margin-bottom:2px;}
+.lp-title{font-size:14px;font-weight:500;color:#faeeda;}
+.lp-sub{font-size:10px;color:#6b3018;font-family:var(--font-mono);margin-top:2px;}
+.alert-badge{display:flex;align-items:center;gap:5px;font-size:10px;font-family:var(--font-mono);color:#E24B4A;}
+.alert-dot{width:7px;height:7px;border-radius:50%;background:#E24B4A;animation:blink2 1.5s infinite;}
+@keyframes blink2{0%,100%{opacity:1}50%{opacity:.2}}
+
+.kpi-strip{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:.5px solid var(--color-border-tertiary);}
+.kc{padding:9px 11px;border-right:.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;gap:3px;}
+.kc:last-child{border-right:none;}
+.kc-l{font-size:10px;color:var(--color-text-secondary);font-family:var(--font-mono);}
+.kc-v{font-size:20px;font-weight:500;line-height:1.1;}
+.kc-s{font-size:10px;font-family:var(--font-mono);}
+.cr{color:#791F1F;} .ca{color:#854F0B;} .cg{color:#0F6E56;}
+.cb{color:#0C447C;} .cp{color:#3C3489;}
+.dd{color:#A32D2D;} .dw{color:#BA7517;} .du{color:#1D9E75;}
+
+.tab-bar{display:flex;border-bottom:.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);overflow-x:auto;}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tb{padding:8px 14px;font-size:11px;font-family:var(--font-mono);color:var(--color-text-secondary);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s;}
+.tb:hover{color:var(--color-text-primary);}
+.tb.active{color:#993C1D;border-bottom-color:#993C1D;}
+
+.pane{display:none;padding:12px 13px;}
+.pane.active{display:block;}
+
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:9px;}
+.g21{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:9px;}
+.mb9{margin-bottom:9px;}
+
+.card{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.card-title{font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);letter-spacing:.1em;}
+.pill{font-size:9px;font-family:var(--font-mono);padding:2px 7px;border-radius:var(--border-radius-md);}
+.pg{background:#EAF3DE;color:#3B6D11;} .pa{background:#FAEEDA;color:#854F0B;}
+.pr{background:#FCEBEB;color:#A32D2D;} .pb{background:#E6F1FB;color:#185FA5;}
+.pp{background:#EEEDFE;color:#534AB7;} .pgy{background:#F1EFE8;color:#5F5E5A;}
+.po{background:#FAECE7;color:#712B13;}
+
+.sys-row{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:.5px solid var(--color-border-tertiary);}
+.sys-row:last-child{border-bottom:none;}
+.sys-icon{width:26px;height:26px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.sys-name{font-size:11px;font-weight:500;color:var(--color-text-primary);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sys-age{font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);min-width:34px;text-align:right;}
+.health-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.hd-c{background:#E24B4A;} .hd-h{background:#EF9F27;} .hd-ok{background:#1D9E75;}
+
+.hrow{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:.5px solid var(--color-border-tertiary);}
+.hrow:last-child{border-bottom:none;}
+.hr-name{font-size:11px;color:var(--color-text-primary);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hr-bar{width:72px;height:4px;background:var(--color-border-tertiary);border-radius:2px;overflow:hidden;flex-shrink:0;}
+.hr-fill{height:100%;border-radius:2px;}
+.hr-val{font-size:10px;font-family:var(--font-mono);min-width:28px;text-align:right;}
+
+.risk-row{display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-bottom:.5px solid var(--color-border-tertiary);}
+.risk-row:last-child{border-bottom:none;}
+.rsev{width:4px;border-radius:0;min-height:28px;flex-shrink:0;}
+.rsev-c{background:#E24B4A;} .rsev-h{background:#BA7517;} .rsev-m{background:#378ADD;}
+.risk-name{font-size:11px;font-weight:500;color:var(--color-text-primary);line-height:1.3;flex:1;}
+.risk-meta{font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);margin-top:1px;}
+
+.mig-row{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:.5px solid var(--color-border-tertiary);}
+.mig-row:last-child{border-bottom:none;}
+.mig-name{font-size:11px;color:var(--color-text-primary);flex:1;}
+.mig-track{flex:1;height:5px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden;}
+.mig-fill{height:100%;border-radius:3px;}
+.mig-pct{font-size:10px;font-family:var(--font-mono);min-width:30px;text-align:right;}
+.mig-status{font-size:9px;font-family:var(--font-mono);padding:1px 5px;border-radius:var(--border-radius-md);white-space:nowrap;}
+
+.cost-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:.5px solid var(--color-border-tertiary);}
+.cost-row:last-child{border-bottom:none;}
+.cost-label{font-size:11px;color:var(--color-text-primary);}
+.cost-val{font-size:12px;font-family:var(--font-mono);font-weight:500;}
+
+.eos-row{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:.5px solid var(--color-border-tertiary);}
+.eos-row:last-child{border-bottom:none;}
+.eos-sys{font-size:11px;color:var(--color-text-primary);flex:1;}
+.eos-date{font-size:10px;font-family:var(--font-mono);min-width:54px;text-align:right;}
+
+.audit-row{display:flex;align-items:flex-start;gap:6px;padding:6px 0;border-bottom:.5px solid var(--color-border-tertiary);}
+.audit-row:last-child{border-bottom:none;}
+.audit-ref{font-size:10px;font-family:var(--font-mono);background:var(--color-background-secondary);color:var(--color-text-secondary);padding:1px 5px;border-radius:var(--border-radius-md);white-space:nowrap;flex-shrink:0;}
+.audit-desc{font-size:11px;font-weight:500;color:var(--color-text-primary);line-height:1.3;flex:1;}
+.audit-owner{font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);margin-top:1px;}
+
+.lp-footer{border-top:.5px solid var(--color-border-tertiary);padding:8px 13px;display:flex;align-items:center;justify-content:space-between;}
+.footer-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);}
+.footer-meta b{color:var(--color-text-primary);font-weight:500;}
+.slabel{font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);letter-spacing:.1em;padding-bottom:5px;border-bottom:.5px solid var(--color-border-tertiary);margin-bottom:6px;}
+</style>
+
+<div class="portfolio-disclaimer">
+  ⚠ <strong>Fictional company &amp; data — independent portfolio exercise by Divan Gerber.</strong>
+  All organizations, figures, and scenarios on this site are simulated for demonstration purposes.
+  Not a role held or real employer information. Real third-party product/vendor names shown (e.g. SAP, S/4HANA, Microsoft Azure, NCR Voyix) are referenced illustratively within this fictional scenario and do not describe real events involving those companies.
+  <a href="#about-this-portfolio">Read more</a>
+</div>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">MedRetail Group South Africa Legacy Platform Risk Dashboard — Q2 FY2025. Tracks risk exposure, end-of-support status, migration progress, security posture, cost of carry and audit findings across all legacy systems in the MGSA estate.</h2>
+
+<div class="lp">
+
+<div class="lp-hdr">
+  <div>
+    <div class="lp-org">MedRetail Group South Africa</div>
+    <div class="lp-title">Legacy Platform Risk Dashboard</div>
+    <div class="lp-sub">Q2 FY2025 &nbsp;·&nbsp; CTO &amp; Enterprise Architecture &nbsp;·&nbsp; Restricted</div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+    <div class="alert-badge"><div class="alert-dot"></div>3 critical — immediate action</div>
+    <div style="font-size:10px;font-family:var(--font-mono);color:#6b3018;" id="lp-ts">Loading...</div>
+  </div>
+</div>
+
+<div class="kpi-strip">
+  <div class="kc"><div class="kc-l">Legacy systems</div><div class="kc-v cr">14</div><div class="kc-s dd">↑ +2 YoY</div></div>
+  <div class="kc"><div class="kc-l">EOS / past EOS</div><div class="kc-v cr">5</div><div class="kc-s dd">Immediate risk</div></div>
+  <div class="kc"><div class="kc-l">Cost of carry p.a.</div><div class="kc-v ca">R186M</div><div class="kc-s dw">↑ +R22M</div></div>
+  <div class="kc"><div class="kc-l">Tech debt (legacy)</div><div class="kc-v ca">R28M</div><div class="kc-s dw">of R42M total</div></div>
+  <div class="kc"><div class="kc-l">Open risk items</div><div class="kc-v cr">19</div><div class="kc-s dd">↑ +3 QoQ</div></div>
+  <div class="kc"><div class="kc-l">Migration progress</div><div class="kc-v cb">41<span style="font-size:12px">%</span></div><div class="kc-s dw">Below target</div></div>
+</div>
+
+<div class="tab-bar">
+  <button class="tb active" data-p="overview">Overview</button>
+  <button class="tb" data-p="systems">Legacy systems</button>
+  <button class="tb" data-p="eos">EOS tracker</button>
+  <button class="tb" data-p="migration">Migration status</button>
+  <button class="tb" data-p="security">Security posture</button>
+  <button class="tb" data-p="cost">Cost of carry</button>
+  <button class="tb" data-p="audit">Audit findings</button>
+</div>
+
+<div id="pane-overview" class="pane active">
+  <div style="background:#FCEBEB;border-radius:var(--border-radius-md);padding:9px 12px;margin-bottom:9px;display:flex;align-items:flex-start;gap:8px;">
+    <i class="ti ti-alert-triangle" aria-hidden="true" style="font-size:16px;color:#A32D2D;flex-shrink:0;margin-top:1px;"></i>
+    <div style="font-size:11px;color:#791F1F;line-height:1.5;">3 legacy systems are in Critical status requiring immediate board-level decision: SAP ERP (past EOS, 42 integration dependencies), POS firmware on 110 stores (past EOS, active ransomware vector), and the legacy WMS at DC-3 (active platform outage). Total exposure from these three systems: estimated R31M+ in regulatory, legal and operational consequence.</div>
+  </div>
+  <div class="g21 mb9">
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Legacy risk exposure — all 14 systems</div><div class="pill pr">3 critical</div></div>
+      <div style="position:relative;height:200px;"><canvas id="riskMatrixChart" role="img" aria-label="Bubble scatter chart plotting 14 legacy systems by likelihood vs impact risk score with bubble size representing age">SAP ERP highest risk score 20, POS firmware 15, WMS DC3 12, legacy middleware 9, on-premise reporting 7.</canvas></div>
+      <div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;">
+        <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:50%;background:#E24B4A;"></span>Critical</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:50%;background:#EF9F27;"></span>High</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:10px;height:10px;border-radius:50%;background:#378ADD;"></span>Medium</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Risk by category</div></div>
+        <div style="position:relative;height:140px;"><canvas id="riskCatChart" role="img" aria-label="Donut chart: Security 7, Operational 5, Compliance 4, Financial 3 risk items">Security 7 Operational 5 Compliance 4 Financial 3.</canvas></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#E24B4A;"></span>Security 7</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#EF9F27;"></span>Operational 5</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#534AB7;"></span>Compliance 4</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#378ADD;"></span>Financial 3</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Portfolio age profile</div></div>
+        <div style="position:relative;height:120px;"><canvas id="ageChart" role="img" aria-label="Bar chart: 5-10yr 4 systems, 10-15yr 6 systems, 15plus 4 systems">5-10yr: 4, 10-15yr: 6, 15+yr: 4 legacy systems.</canvas></div>
+      </div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Top critical legacy risks</div></div>
+      <div class="risk-row"><div class="rsev rsev-c"></div><div><div class="risk-name">SAP ERP — past EOS, 42 integrations</div><div class="risk-meta">Score 20/25 · R14M/day failure cost</div></div></div>
+      <div class="risk-row"><div class="rsev rsev-c"></div><div><div class="risk-name">POS firmware — 110 stores unpatched</div><div class="risk-meta">Score 15/25 · Active ransomware vector</div></div></div>
+      <div class="risk-row"><div class="rsev rsev-c"></div><div><div class="risk-name">WMS DC-3 — active outage, 73 stores</div><div class="risk-meta">Score 12/25 · R340K/hr impact</div></div></div>
+      <div class="risk-row"><div class="rsev rsev-h"></div><div><div class="risk-name">Legacy middleware — batch integration</div><div class="risk-meta">Score 9/25 · 28 dependencies</div></div></div>
+      <div class="risk-row"><div class="rsev rsev-h"></div><div><div class="risk-name">On-premise reporting server</div><div class="risk-meta">Score 7/25 · No DR tested since 2023</div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">EOS status summary</div></div>
+      <div class="eos-row"><div class="sys-icon" style="background:#FCEBEB;color:#A32D2D;"><i class="ti ti-database" aria-hidden="true"></i></div><div class="eos-sys">SAP ERP (core)</div><div class="pill pr">EOS NOW</div></div>
+      <div class="eos-row"><div class="sys-icon" style="background:#FCEBEB;color:#A32D2D;"><i class="ti ti-device-desktop" aria-hidden="true"></i></div><div class="eos-sys">POS firmware v3.x</div><div class="pill pr">EOS NOW</div></div>
+      <div class="eos-row"><div class="sys-icon" style="background:#FCEBEB;color:#A32D2D;"><i class="ti ti-file-symlink" aria-hidden="true"></i></div><div class="eos-sys">Batch integration middleware</div><div class="pill pr">EOS NOW</div></div>
+      <div class="eos-row"><div class="sys-icon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-building-warehouse" aria-hidden="true"></i></div><div class="eos-sys">WMS (legacy modules)</div><div class="eos-date ca">Q2 2026</div></div>
+      <div class="eos-row"><div class="sys-icon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-server" aria-hidden="true"></i></div><div class="eos-sys">On-prem file server (HR)</div><div class="eos-date ca">Q3 2025</div></div>
+      <div class="eos-row"><div class="sys-icon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-chart-bar" aria-hidden="true"></i></div><div class="eos-sys">On-premise reporting server</div><div class="eos-date ca">Q4 2025</div></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Migration progress overview</div></div>
+      <div class="mig-row"><div class="mig-name">ERP → S/4HANA</div><div class="mig-track"><div class="mig-fill" style="width:38%;background:#E24B4A;"></div></div><div class="mig-pct cr">38%</div><div class="mig-status pr">Critical</div></div>
+      <div class="mig-row"><div class="mig-name">POS firmware refresh</div><div class="mig-track"><div class="mig-fill" style="width:29%;background:#E24B4A;"></div></div><div class="mig-pct cr">29%</div><div class="mig-status pr">Critical</div></div>
+      <div class="mig-row"><div class="mig-name">WMS modernisation</div><div class="mig-track"><div class="mig-fill" style="width:22%;background:#EF9F27;"></div></div><div class="mig-pct ca">22%</div><div class="mig-status pa">At risk</div></div>
+      <div class="mig-row"><div class="mig-name">Middleware decommission</div><div class="mig-track"><div class="mig-fill" style="width:45%;background:#EF9F27;"></div></div><div class="mig-pct ca">45%</div><div class="mig-status pa">At risk</div></div>
+      <div class="mig-row"><div class="mig-name">On-prem file server</div><div class="mig-track"><div class="mig-fill" style="width:68%;background:#1D9E75;"></div></div><div class="mig-pct cg">68%</div><div class="mig-status pg">On track</div></div>
+      <div class="mig-row"><div class="mig-name">Reporting server</div><div class="mig-track"><div class="mig-fill" style="width:55%;background:#EF9F27;"></div></div><div class="mig-pct ca">55%</div><div class="mig-status pa">At risk</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="pane-systems" class="pane">
+  <div class="g2 mb9">
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Critical &amp; high risk legacy systems</div><div class="pill pr">8 systems</div></div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#FCEBEB;color:#A32D2D;"><i class="ti ti-database" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">SAP ERP (legacy core)</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2008 · 16 yrs · 42 integrations · EOS: passed</div>
+        </div>
+        <div class="health-dot hd-c"></div><div class="pill pr">Score 42</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#FCEBEB;color:#A32D2D;"><i class="ti ti-device-desktop" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">POS firmware v3.x — 110 stores</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2017 · 8 yrs · Vendor EOS passed · Unpatched</div>
+        </div>
+        <div class="health-dot hd-c"></div><div class="pill pr">Score 38</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#FCEBEB;color:#A32D2D;"><i class="ti ti-building-warehouse" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">WMS — DC-3 legacy modules</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2011 · 14 yrs · Active outage · EOS Q2 2026</div>
+        </div>
+        <div class="health-dot hd-c"></div><div class="pill pr">Score 55</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-file-symlink" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">Batch integration middleware</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2010 · 15 yrs · 28 batch jobs · EOS passed</div>
+        </div>
+        <div class="health-dot hd-h"></div><div class="pill pa">Score 58</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-server" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">On-premise HR file server</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2013 · 12 yrs · EOS Q3 2025 · No cloud backup</div>
+        </div>
+        <div class="health-dot hd-h"></div><div class="pill pa">Score 61</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">On-premise reporting server</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2012 · 13 yrs · EOS Q4 2025 · No DR</div>
+        </div>
+        <div class="health-dot hd-h"></div><div class="pill pa">Score 62</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-network" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">Legacy network management tool</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2014 · 11 yrs · 23 stores degraded · Retiring</div>
+        </div>
+        <div class="health-dot hd-h"></div><div class="pill pa">Score 58</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-lock" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">Legacy IAM (on-premise)</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2015 · 10 yrs · 23 orphaned accounts · Audit A-11</div>
+        </div>
+        <div class="health-dot hd-h"></div><div class="pill pa">Score 60</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Medium risk &amp; monitored systems</div><div class="pill pgy">6 systems</div></div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#E6F1FB;color:#185FA5;"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">SAP Financial Consolidation</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2016 · 9 yrs · ERP dependency · Watch</div>
+        </div>
+        <div class="health-dot hd-h"></div><div class="pill pb">Score 62</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#E6F1FB;color:#185FA5;"><i class="ti ti-tag" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">Legacy promotions &amp; markdown tool</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2018 · 7 yrs · Replace FY2026</div>
+        </div>
+        <div class="health-dot hd-h"></div><div class="pill pb">Score 63</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#E6F1FB;color:#185FA5;"><i class="ti ti-receipt" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">Accounts payable (legacy module)</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2015 · 10 yrs · Modernising in ERP programme</div>
+        </div>
+        <div class="health-dot hd-ok"></div><div class="pill pb">Score 71</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#E6F1FB;color:#185FA5;"><i class="ti ti-building-hospital" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">Legacy appointment scheduling</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2017 · 8 yrs · Being migrated to clinical platform</div>
+        </div>
+        <div class="health-dot hd-ok"></div><div class="pill pb">Score 68</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#E6F1FB;color:#185FA5;"><i class="ti ti-users" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">HR payroll integration (legacy)</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2016 · 9 yrs · At risk — ERP dependency</div>
+        </div>
+        <div class="health-dot hd-h"></div><div class="pill pb">Score 64</div>
+      </div>
+      <div class="sys-row">
+        <div class="sys-icon" style="background:#EAF3DE;color:#3B6D11;"><i class="ti ti-truck-delivery" aria-hidden="true"></i></div>
+        <div style="flex:1;min-width:0;">
+          <div class="sys-name">Legacy distribution tracking</div>
+          <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);">Inst: 2019 · 6 yrs · Replacing with WMS upgrade</div>
+        </div>
+        <div class="health-dot hd-ok"></div><div class="pill pb">Score 72</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-title">System health scores — all 14 legacy systems</div></div>
+    <div style="position:relative;height:300px;"><canvas id="allHealthChart" role="img" aria-label="Horizontal bar chart showing health scores for all 14 MGSA legacy systems from SAP ERP at 42 to distribution tracking at 72">SAP ERP 42 POS firmware 38 WMS DC3 55 Middleware 58 Network mgmt 58 Legacy IAM 60 HR file server 61 Reporting server 62 SAP FC 62 Promotions tool 63 HR payroll 64 Legacy scheduling 68 AP module 71 Distribution tracking 72.</canvas></div>
+  </div>
+</div>
+
+<div id="pane-eos" class="pane">
+  <div class="g2 mb9">
+    <div class="card">
+      <div class="card-hd"><div class="card-title">End-of-support status — all systems</div></div>
+      <div class="slabel">past EOS — vendor support withdrawn</div>
+      <div class="eos-row">
+        <div class="sys-icon" style="background:#FCEBEB;color:#A32D2D;"><i class="ti ti-database" aria-hidden="true"></i></div>
+        <div style="flex:1;"><div style="font-size:11px;font-weight:500;color:var(--color-text-primary);">SAP ERP (core)</div><div style="font-size:10px;font-family:var(--font-mono);color:#A32D2D;">EOS: Jan 2024 · 16 months past · 42 integrations at risk</div></div>
+        <div class="pill pr">CRITICAL</div>
+      </div>
+      <div class="eos-row">
+        <div class="sys-icon" style="background:#FCEBEB;color:#A32D2D;"><i class="ti ti-device-desktop" aria-hidden="true"></i></div>
+        <div style="flex:1;"><div style="font-size:11px;font-weight:500;color:var(--color-text-primary);">POS firmware v3.x</div><div style="font-size:10px;font-family:var(--font-mono);color:#A32D2D;">EOS: Mar 2024 · 14 months past · No patches · 110 stores</div></div>
+        <div class="pill pr">CRITICAL</div>
+      </div>
+      <div class="eos-row">
+        <div class="sys-icon" style="background:#FCEBEB;color:#A32D2D;"><i class="ti ti-file-symlink" aria-hidden="true"></i></div>
+        <div style="flex:1;"><div style="font-size:11px;font-weight:500;color:var(--color-text-primary);">Batch integration middleware</div><div style="font-size:10px;font-family:var(--font-mono);color:#A32D2D;">EOS: Jun 2023 · 23 months past · 28 batch jobs active</div></div>
+        <div class="pill pr">CRITICAL</div>
+      </div>
+      <div class="slabel" style="margin-top:8px;">approaching EOS — within 12 months</div>
+      <div class="eos-row">
+        <div class="sys-icon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-server" aria-hidden="true"></i></div>
+        <div style="flex:1;"><div style="font-size:11px;font-weight:500;color:var(--color-text-primary);">On-premise HR file server</div><div style="font-size:10px;font-family:var(--font-mono);color:#854F0B;">EOS: Sep 2025 · 4 months remaining · Migration 68% complete</div></div>
+        <div class="pill pa">HIGH</div>
+      </div>
+      <div class="eos-row">
+        <div class="sys-icon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+        <div style="flex:1;"><div style="font-size:11px;font-weight:500;color:var(--color-text-primary);">On-premise reporting server</div><div style="font-size:10px;font-family:var(--font-mono);color:#854F0B;">EOS: Dec 2025 · 7 months remaining · Migration 55% complete</div></div>
+        <div class="pill pa">HIGH</div>
+      </div>
+      <div class="slabel" style="margin-top:8px;">EOS beyond 12 months — monitor</div>
+      <div class="eos-row">
+        <div class="sys-icon" style="background:#E6F1FB;color:#185FA5;"><i class="ti ti-building-warehouse" aria-hidden="true"></i></div>
+        <div style="flex:1;"><div style="font-size:11px;font-weight:500;color:var(--color-text-primary);">WMS legacy modules</div><div style="font-size:10px;font-family:var(--font-mono);color:#185FA5;">EOS: Q2 2026 · 13 months · Modernisation 22% complete</div></div>
+        <div class="pill pb">WATCH</div>
+      </div>
+      <div class="eos-row">
+        <div class="sys-icon" style="background:#E6F1FB;color:#185FA5;"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
+        <div style="flex:1;"><div style="font-size:11px;font-weight:500;color:var(--color-text-primary);">SAP Financial Consolidation</div><div style="font-size:10px;font-family:var(--font-mono);color:#185FA5;">EOS: Q3 2026 · Moves with ERP replacement</div></div>
+        <div class="pill pb">WATCH</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">EOS timeline — next 24 months</div></div>
+        <div style="position:relative;height:180px;"><canvas id="eosTimelineChart" role="img" aria-label="Bar chart showing number of systems reaching end of support per quarter from Q2 2024 to Q4 2026">Past EOS 3 systems already, Q3 2025 1, Q4 2025 1, Q2 2026 1, Q3 2026 1.</canvas></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#E24B4A;"></span>Past EOS</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#EF9F27;"></span>Upcoming</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Extended support costs — EOS systems</div></div>
+        <div class="cost-row"><div class="cost-label">SAP ERP extended support</div><div class="cost-val ca">R18M p.a.</div></div>
+        <div class="cost-row"><div class="cost-label">POS firmware 3rd-party support</div><div class="cost-val ca">R4M p.a.</div></div>
+        <div class="cost-row"><div class="cost-label">Middleware extended support</div><div class="cost-val ca">R3.2M p.a.</div></div>
+        <div class="cost-row"><div class="cost-label">Legacy IAM (on-premise)</div><div class="cost-val ca">R2.1M p.a.</div></div>
+        <div style="margin-top:8px;padding-top:8px;border-top:.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:11px;font-weight:500;color:var(--color-text-primary);">Total EOS carry cost</span>
+          <span style="font-size:14px;font-weight:500;color:#854F0B;font-family:var(--font-mono);">R27.3M p.a.</span>
+        </div>
+      </div>
+      <div class="card" style="background:#FCEBEB;">
+        <div style="font-size:11px;color:#791F1F;line-height:1.5;">Operating 3 systems past EOS without active vendor support means security vulnerabilities are not patched and no vendor response is available for production failures. The SAP ERP alone is 16 months past EOS — every month of delay on the S/4HANA migration increases this exposure.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pane-migration" class="pane">
+  <div class="g21 mb9">
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Migration programme status — all active streams</div><div class="pill pa">4 at risk</div></div>
+      <div class="slabel">critical programmes</div>
+      <div class="mig-row">
+        <div class="mig-name" style="min-width:120px;">SAP → S/4HANA</div>
+        <div class="mig-track"><div class="mig-fill" style="width:38%;background:#E24B4A;"></div></div>
+        <div class="mig-pct cr">38%</div>
+        <div class="mig-status pr">Critical</div>
+      </div>
+      <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);padding:3px 0 6px 126px;">R180M · Phase 2 complete · UAT 312 defects open · Q3 go-live at risk</div>
+      <div class="mig-row">
+        <div class="mig-name" style="min-width:120px;">POS firmware refresh</div>
+        <div class="mig-track"><div class="mig-fill" style="width:29%;background:#E24B4A;"></div></div>
+        <div class="mig-pct cr">29%</div>
+        <div class="mig-status pr">Critical</div>
+      </div>
+      <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);padding:3px 0 6px 126px;">R130M · 190 of 650 stores · NCR Voyix 14wk delay · Resequencing</div>
+      <div class="slabel" style="margin-top:4px;">at risk programmes</div>
+      <div class="mig-row">
+        <div class="mig-name" style="min-width:120px;">WMS modernisation</div>
+        <div class="mig-track"><div class="mig-fill" style="width:22%;background:#EF9F27;"></div></div>
+        <div class="mig-pct ca">22%</div>
+        <div class="mig-status pa">At risk</div>
+      </div>
+      <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);padding:3px 0 6px 126px;">DC-3 outage active · EOS Q2 2026 · Owner VP Infra</div>
+      <div class="mig-row">
+        <div class="mig-name" style="min-width:120px;">Middleware decommission</div>
+        <div class="mig-track"><div class="mig-fill" style="width:45%;background:#EF9F27;"></div></div>
+        <div class="mig-pct ca">45%</div>
+        <div class="mig-status pa">At risk</div>
+      </div>
+      <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);padding:3px 0 6px 126px;">28 batch jobs remaining · Blocked by ERP completion · DevSecOps team</div>
+      <div class="mig-row">
+        <div class="mig-name" style="min-width:120px;">Reporting server</div>
+        <div class="mig-track"><div class="mig-fill" style="width:55%;background:#EF9F27;"></div></div>
+        <div class="mig-pct ca">55%</div>
+        <div class="mig-status pa">At risk</div>
+      </div>
+      <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);padding:3px 0 6px 126px;">Azure Synapse target · EOS Dec 2025 · Owner VP Infra</div>
+      <div class="slabel" style="margin-top:4px;">on track programmes</div>
+      <div class="mig-row">
+        <div class="mig-name" style="min-width:120px;">HR file server</div>
+        <div class="mig-track"><div class="mig-fill" style="width:68%;background:#1D9E75;"></div></div>
+        <div class="mig-pct cg">68%</div>
+        <div class="mig-status pg">On track</div>
+      </div>
+      <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);padding:3px 0 6px 126px;">SharePoint Online target · EOS Sep 2025 · On schedule</div>
+      <div class="mig-row">
+        <div class="mig-name" style="min-width:120px;">Legacy scheduling</div>
+        <div class="mig-track"><div class="mig-fill" style="width:74%;background:#1D9E75;"></div></div>
+        <div class="mig-pct cg">74%</div>
+        <div class="mig-status pg">On track</div>
+      </div>
+      <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);padding:3px 0 0 126px;">Clinical platform target · CMIO · On schedule</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Migration velocity — quarterly</div></div>
+        <div style="position:relative;height:160px;"><canvas id="migVelocityChart" role="img" aria-label="Stacked bar chart showing migration completion progress across all streams by quarter from Q1 FY2024 to Q2 FY2025">Portfolio average migration progress 8% Q1 2024 rising to 41% Q2 2025.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Key migration blockers</div></div>
+        <div class="risk-row"><div class="rsev rsev-c"></div><div><div class="risk-name">ERP UAT — 312 severity defects</div><div class="risk-meta">Blocking Q3 go-live · Resolution rate insufficient</div></div></div>
+        <div class="risk-row"><div class="rsev rsev-c"></div><div><div class="risk-name">POS vendor delay — NCR Voyix 14wks</div><div class="risk-meta">Hardware supply chain failure · Ingenico RFP issued</div></div></div>
+        <div class="risk-row"><div class="rsev rsev-h"></div><div><div class="risk-name">ERP → middleware interdependency</div><div class="risk-meta">28 batch jobs cannot decommission before ERP live</div></div></div>
+        <div class="risk-row"><div class="rsev rsev-h"></div><div><div class="risk-name">Data migration — 340K records below quality</div><div class="risk-meta">Oct dry run at risk · Resource injection needed</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pane-security" class="pane">
+  <div class="g2 mb9">
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Security posture — legacy systems</div><div class="pill pr">4 critical gaps</div></div>
+      <div class="hrow"><div class="hr-name">SAP ERP — patch currency</div><div class="hr-bar"><div class="hr-fill" style="width:0%;background:#E24B4A;"></div></div><div class="hr-val cr">0%</div><div class="pill pr">No patches</div></div>
+      <div class="hrow"><div class="hr-name">POS firmware — patch currency</div><div class="hr-bar"><div class="hr-fill" style="width:0%;background:#E24B4A;"></div></div><div class="hr-val cr">0%</div><div class="pill pr">No patches</div></div>
+      <div class="hrow"><div class="hr-name">Middleware — patch currency</div><div class="hr-bar"><div class="hr-fill" style="width:12%;background:#E24B4A;"></div></div><div class="hr-val cr">12%</div><div class="pill pr">Critical</div></div>
+      <div class="hrow"><div class="hr-name">Legacy IAM — access hygiene</div><div class="hr-bar"><div class="hr-fill" style="width:38%;background:#E24B4A;"></div></div><div class="hr-val cr">38%</div><div class="pill pr">23 orphaned</div></div>
+      <div class="hrow"><div class="hr-name">WMS DC-3 — monitoring coverage</div><div class="hr-bar"><div class="hr-fill" style="width:44%;background:#EF9F27;"></div></div><div class="hr-val ca">44%</div><div class="pill pa">Partial</div></div>
+      <div class="hrow"><div class="hr-name">Legacy network tool — visibility</div><div class="hr-bar"><div class="hr-fill" style="width:52%;background:#EF9F27;"></div></div><div class="hr-val ca">52%</div><div class="pill pa">At risk</div></div>
+      <div class="hrow"><div class="hr-name">On-prem file server — encryption</div><div class="hr-bar"><div class="hr-fill" style="width:71%;background:#EF9F27;"></div></div><div class="hr-val ca">71%</div><div class="pill pa">Partial</div></div>
+      <div class="hrow"><div class="hr-name">Reporting server — access control</div><div class="hr-bar"><div class="hr-fill" style="width:74%;background:#1D9E75;"></div></div><div class="hr-val cg">74%</div><div class="pill pg">Managed</div></div>
+      <div class="hrow"><div class="hr-name">SAP FC — auth controls</div><div class="hr-bar"><div class="hr-fill" style="width:78%;background:#1D9E75;"></div></div><div class="hr-val cg">78%</div><div class="pill pg">Managed</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Vulnerability exposure — legacy vs modern</div></div>
+        <div style="position:relative;height:160px;"><canvas id="vulnChart" role="img" aria-label="Bar chart comparing unpatched critical vulnerabilities in legacy systems versus modern systems over 6 quarters">Legacy unpatched vulns consistently higher than modern, legacy 7 critical in Q2 2025 vs modern 0.</canvas></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#E24B4A;"></span>Legacy (unpatched)</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:8px;height:8px;border-radius:2px;background:#1D9E75;"></span>Modern (patched)</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Critical security findings — legacy</div></div>
+        <div class="risk-row"><div class="rsev rsev-c"></div><div><div class="risk-name">POS firmware — ransomware vector (110 stores)</div><div class="risk-meta">No patches since EOS Mar 2024 · Segmentation required</div></div></div>
+        <div class="risk-row"><div class="rsev rsev-c"></div><div><div class="risk-name">SAP ERP — segregation of duties (Audit A-04)</div><div class="risk-meta">Overdue since Jun 2025 · Financial fraud risk</div></div></div>
+        <div class="risk-row"><div class="rsev rsev-c"></div><div><div class="risk-name">Legacy IAM — 23 orphaned admin accounts</div><div class="risk-meta">Audit A-11 · Overdue · CISO action required now</div></div></div>
+        <div class="risk-row"><div class="rsev rsev-h"></div><div><div class="risk-name">Middleware — no encryption in transit</div><div class="risk-meta">28 batch jobs transmitting data unencrypted</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-title">Security risk heatmap — legacy systems (likelihood × impact)</div></div>
+    <div style="position:relative;height:200px;"><canvas id="secHeatmapChart" role="img" aria-label="Bubble chart plotting legacy systems by security likelihood and impact with bubble size showing number of vulnerabilities">POS firmware highest likelihood 4 and impact 5, SAP ERP likelihood 4 impact 5, legacy IAM likelihood 4 impact 4, middleware likelihood 3 impact 4.</canvas></div>
+  </div>
+</div>
+
+<div id="pane-cost" class="pane">
+  <div class="g3 mb9">
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Cost of carry — all legacy systems</div><div class="pill ca">R186M p.a.</div></div>
+      <div class="slabel">annual operating cost by system</div>
+      <div class="cost-row"><div class="cost-label">SAP ERP (licences + ext. support)</div><div class="cost-val cr">R78M</div></div>
+      <div class="cost-row"><div class="cost-label">POS firmware (3rd-party support)</div><div class="cost-val cr">R4M</div></div>
+      <div class="cost-row"><div class="cost-label">WMS legacy modules</div><div class="cost-val ca">R22M</div></div>
+      <div class="cost-row"><div class="cost-label">Batch integration middleware</div><div class="cost-val ca">R14M</div></div>
+      <div class="cost-row"><div class="cost-label">Legacy network management</div><div class="cost-val ca">R8M</div></div>
+      <div class="cost-row"><div class="cost-label">On-premise file server (HR)</div><div class="cost-val cb">R6M</div></div>
+      <div class="cost-row"><div class="cost-label">On-premise reporting server</div><div class="cost-val cb">R9M</div></div>
+      <div class="cost-row"><div class="cost-label">SAP Financial Consolidation</div><div class="cost-val cb">R18M</div></div>
+      <div class="cost-row"><div class="cost-label">Legacy IAM (on-premise)</div><div class="cost-val cb">R7M</div></div>
+      <div class="cost-row"><div class="cost-label">Other legacy (6 systems)</div><div class="cost-val cb">R20M</div></div>
+      <div style="margin-top:8px;padding-top:8px;border-top:.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:11px;font-weight:500;color:var(--color-text-primary);">Total legacy carry cost</span>
+        <span style="font-size:15px;font-weight:500;color:#854F0B;font-family:var(--font-mono);">R186M p.a.</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Cost trend — legacy vs modern</div></div>
+      <div style="position:relative;height:200px;"><canvas id="costTrendChart" role="img" aria-label="Line chart showing legacy system cost rising and modern platform cost rising faster, with crossover projected for FY2027">Legacy cost rising from R140M in FY2023 to R186M in FY2025; modern cost rising from R60M to R186M over same period.</canvas></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+        <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:14px;height:2px;background:#E24B4A;display:inline-block;"></span>Legacy carry</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);"><span style="width:14px;height:2px;background:#1D9E75;border-top:2px dashed #1D9E75;display:inline-block;"></span>Modern platforms</span>
+      </div>
+      <div style="margin-top:8px;padding:7px 9px;background:#EAF3DE;border-radius:var(--border-radius-md);font-size:10px;color:#3B6D11;font-family:var(--font-mono);">Modern platform cost overtakes legacy by FY2027 — the migration investment replaces carry cost rather than adding to it</div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Cost avoidance — migration ROI</div></div>
+      <div class="cost-row"><div class="cost-label">SAP ERP → S/4HANA saving</div><div class="cost-val cg">R42M p.a.</div></div>
+      <div class="cost-row"><div class="cost-label">POS firmware → new hardware</div><div class="cost-val cg">R4M p.a.</div></div>
+      <div class="cost-row"><div class="cost-label">Middleware decommission</div><div class="cost-val cg">R14M p.a.</div></div>
+      <div class="cost-row"><div class="cost-label">WMS modernisation</div><div class="cost-val cg">R22M p.a.</div></div>
+      <div class="cost-row"><div class="cost-label">On-premise server retirements</div><div class="cost-val cg">R15M p.a.</div></div>
+      <div style="margin-top:8px;padding-top:8px;border-top:.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:11px;font-weight:500;color:var(--color-text-primary);">Annual saving at full migration</span>
+        <span style="font-size:15px;font-weight:500;color:#0F6E56;font-family:var(--font-mono);">R97M p.a.</span>
+      </div>
+      <div style="height:4px;background:var(--color-border-tertiary);border-radius:2px;overflow:hidden;margin-top:8px;"><div style="width:41%;height:100%;background:#1D9E75;border-radius:2px;"></div></div>
+      <div style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary);margin-top:3px;">41% of savings unlocked — R39M p.a. realised to date</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-title">Legacy spend by category — R186M annual breakdown</div></div>
+    <div style="position:relative;height:150px;"><canvas id="costBreakdownChart" role="img" aria-label="Stacked bar chart showing legacy spend breakdown by category: licences, support, infrastructure, people across each legacy system">SAP licences 78M, WMS 22M, SAP FC 18M, Middleware 14M, Reporting 9M, Network 8M, IAM 7M, File server 6M, Other 24M million rand.</canvas></div>
+  </div>
+</div>
+
+<div id="pane-audit" class="pane">
+  <div class="g2 mb9">
+    <div class="card">
+      <div class="card-hd"><div class="card-title">Open audit findings — legacy systems</div><div class="pill pr">8 of 12 legacy-related</div></div>
+      <div class="audit-row">
+        <div class="rsev rsev-c"></div>
+        <div class="audit-ref">A-04</div>
+        <div style="flex:1;min-width:0;">
+          <div class="audit-desc">SAP ERP — segregation of duties violation in financial processing</div>
+          <div class="audit-owner">Owner: CTO &nbsp;·&nbsp; Due: Jun 2025 &nbsp;·&nbsp; OVERDUE &nbsp;·&nbsp; Internal audit</div>
+        </div>
+        <div class="pill pr">Critical</div>
+      </div>
+      <div class="audit-row">
+        <div class="rsev rsev-c"></div>
+        <div class="audit-ref">A-11</div>
+        <div style="flex:1;min-width:0;">
+          <div class="audit-desc">Legacy IAM — 23 orphaned admin accounts active in production</div>
+          <div class="audit-owner">Owner: CISO &nbsp;·&nbsp; Due: Jun 2025 &nbsp;·&nbsp; OVERDUE &nbsp;·&nbsp; Cyber audit</div>
+        </div>
+        <div class="pill pr">Critical</div>
+      </div>
+      <div class="audit-row">
+        <div class="rsev rsev-h"></div>
+        <div class="audit-ref">A-03</div>
+        <div style="flex:1;min-width:0;">
+          <div class="audit-desc">DR runbook — legacy systems not tested since Nov 2023</div>
+          <div class="audit-owner">Owner: VP Infra &nbsp;·&nbsp; Due: Aug 2025 &nbsp;·&nbsp; Risk review</div>
+        </div>
+        <div class="pill pa">High</div>
+      </div>
+      <div class="audit-row">
+        <div class="rsev rsev-h"></div>
+        <div class="audit-ref">A-07</div>
+        <div style="flex:1;min-width:0;">
+          <div class="audit-desc">Legacy loyalty data — POPIA retention non-compliance (7yr vs 3yr)</div>
+          <div class="audit-owner">Owner: CDO &nbsp;·&nbsp; Due: Jul 2025 &nbsp;·&nbsp; GRC review</div>
+        </div>
+        <div class="pill pa">High</div>
+      </div>
+      <div class="audit-row">
+        <div class="rsev rsev-h"></div>
+        <div class="audit-ref">A-09</div>
+        <div style="flex:1;min-width:0;">
+          <div class="audit-desc">Azure MSA — no SLA penalty clause for platform outages</div>
+          <div class="audit-owner">Owner: CPO &nbsp;·&nbsp; Due: Sep 2025 &nbsp;·&nbsp; Vendor audit</div>
+        </div>
+        <div class="pill pa">High</div>
+      </div>
+      <div class="audit-row">
+        <div class="rsev rsev-h"></div>
+        <div class="audit-ref">A-12</div>
+        <div style="flex:1;min-width:0;">
+          <div class="audit-desc">API gateway — no rate limiting on legacy clinical integration endpoints</div>
+          <div class="audit-owner">Owner: VP Engineering &nbsp;·&nbsp; Due: Jul 2025 &nbsp;·&nbsp; Tech review</div>
+        </div>
+        <div class="pill pa">High</div>
+      </div>
+      <div class="audit-row">
+        <div class="rsev rsev-m"></div>
+        <div class="audit-ref">A-06</div>
+        <div style="flex:1;min-width:0;">
+          <div class="audit-desc">Middleware batch jobs — unencrypted data transmission on 12 jobs</div>
+          <div class="audit-owner">Owner: VP Engineering &nbsp;·&nbsp; Due: Aug 2025</div>
+        </div>
+        <div class="pill pb">Medium</div>
+      </div>
+      <div class="audit-row">
+        <div class="rsev rsev-m"></div>
+        <div class="audit-ref">A-10</div>
+        <div style="flex:1;min-width:0;">
+          <div class="audit-desc">Legacy WMS — audit logging not enabled on DC-3 platform</div>
+          <div class="audit-owner">Owner: VP Infra &nbsp;·&nbsp; Due: Sep 2025</div>
+        </div>
+        <div class="pill pb">Medium</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Audit closure trend — legacy findings</div></div>
+        <div style="position:relative;height:160px;"><canvas id="auditTrendChart" role="img" aria-label="Line chart showing audit closure rate for legacy-related findings declining from 68% in Q1 FY2024 to 61% in Q2 FY2025">Legacy audit closure rate Q1 2024 68% declining to 61% Q2 2025.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title">Findings by severity — legacy</div></div>
+        <div style="position:relative;height:120px;"><canvas id="findingsSevChart" role="img" aria-label="Donut chart: Critical 2, High 4, Medium 2 open legacy audit findings">Critical 2 High 4 Medium 2 open findings.</canvas></div>
+      </div>
+      <div class="card" style="background:#FAEEDA;">
+        <div style="font-size:11px;color:#633806;line-height:1.5;">2 critical findings (A-04, A-11) are both overdue. Both relate directly to the legacy SAP ERP and IAM estate. Overdue critical findings are now subject to the mandatory escalation protocol — CISO and CTO are personally accountable at ExCo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lp-footer">
+  <div class="footer-meta">
+    <span>Q2 FY2025</span><span>Legacy systems: <b>14</b></span><span>EOS now: <b>3</b></span>
+    <span>Carry cost: <b>R186M p.a.</b></span><span>Owner: <b>Enterprise Architecture</b></span><span>Classification: <b>Restricted</b></span>
+  </div>
+  <button onclick="sendPrompt('What is the recommended decommission and migration sequence for all 14 MGSA legacy systems to minimise risk and cost?')">Legacy migration sequence ↗</button>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+document.getElementById('lp-ts').textContent = new Date().toLocaleTimeString('en-ZA') + ' SAST';
+
+document.querySelectorAll('.tb').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.tb').forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('active');});
+    this.classList.add('active');
+    document.getElementById('pane-'+this.getAttribute('data-p')).classList.add('active');
+  });
+});
+
+var q6 = ["Q1'24","Q2'24","Q3'24","Q4'24","Q1'25","Q2'25"];
+var co = {responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}};
+var xa = {ticks:{font:{size:10},color:'#888780',maxRotation:0},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false}};
+var ya = {ticks:{font:{size:10},color:'#888780'},grid:{color:'rgba(136,135,128,0.1)'},border:{display:false}};
+
+new Chart(document.getElementById('riskMatrixChart'),{type:'bubble',data:{datasets:[
+  {label:'Critical',data:[{x:4,y:5,r:14},{x:3,y:5,r:10},{x:3,y:4,r:9}],backgroundColor:'rgba(226,75,74,0.6)',borderColor:'#A32D2D',borderWidth:1},
+  {label:'High',data:[{x:3,y:3,r:8},{x:4,y:3,r:7},{x:2,y:4,r:6},{x:4,y:2,r:6}],backgroundColor:'rgba(239,159,39,0.6)',borderColor:'#BA7517',borderWidth:1},
+  {label:'Medium',data:[{x:2,y:3,r:5},{x:1,y:4,r:5},{x:3,y:2,r:4},{x:2,y:2,r:4},{x:1,y:3,r:4},{x:1,y:2,r:3}],backgroundColor:'rgba(55,138,221,0.5)',borderColor:'#185FA5',borderWidth:1}
+]},options:{...co,scales:{x:{...xa,min:0,max:6,title:{display:true,text:'Likelihood',font:{size:10},color:'#888780'}},y:{...ya,min:0,max:6,title:{display:true,text:'Impact',font:{size:10},color:'#888780'}}},layout:{padding:10}}});
+
+new Chart(document.getElementById('riskCatChart'),{type:'doughnut',data:{labels:['Security','Operational','Compliance','Financial'],datasets:[{data:[7,5,4,3],backgroundColor:['#E24B4A','#EF9F27','#534AB7','#378ADD'],borderWidth:0,hoverOffset:3}]},options:{...co,cutout:'60%'}});
+
+new Chart(document.getElementById('ageChart'),{type:'bar',data:{labels:['5–10yr','10–15yr','15+yr'],datasets:[{data:[4,6,4],backgroundColor:['#EF9F27','#E24B4A','#A32D2D'],borderWidth:0,borderRadius:3}]},options:{...co,scales:{x:{...xa},y:{...ya,ticks:{...ya.ticks,stepSize:2}}}}});
+
+new Chart(document.getElementById('allHealthChart'),{type:'bar',data:{labels:['POS firmware','SAP ERP','WMS DC-3','Middleware','Leg. network','Leg. IAM','HR file server','Reporting svr','SAP FC','Promotions tool','HR payroll','Leg. scheduling','AP module','Distrib. track.'],datasets:[{data:[38,42,55,58,58,60,61,62,62,63,64,68,71,72],backgroundColor:['#E24B4A','#E24B4A','#E24B4A','#EF9F27','#EF9F27','#EF9F27','#EF9F27','#EF9F27','#EF9F27','#EF9F27','#EF9F27','#378ADD','#1D9E75','#1D9E75'],borderWidth:0,borderRadius:2}]},options:{...co,indexAxis:'y',scales:{x:{...xa,min:0,max:100},y:{...ya,grid:{display:false},ticks:{font:{size:10},color:'#888780'}}}}});
+
+new Chart(document.getElementById('eosTimelineChart'),{type:'bar',data:{labels:['Past EOS\n(3 systems)','Q3 2025','Q4 2025','Q2 2026','Q3 2026'],datasets:[{data:[3,1,1,1,1],backgroundColor:['#E24B4A','#EF9F27','#EF9F27','#EF9F27','#EF9F27'],borderWidth:0,borderRadius:3}]},options:{...co,scales:{x:{...xa},y:{...ya,ticks:{...ya.ticks,stepSize:1}}}}});
+
+new Chart(document.getElementById('migVelocityChart'),{type:'bar',data:{labels:q6,datasets:[
+  {label:'On track',data:[6,10,14,18,22,26],backgroundColor:'#1D9E75',borderWidth:0,borderRadius:2,stack:'a'},
+  {label:'At risk',data:[2,4,6,8,10,9],backgroundColor:'#EF9F27',borderWidth:0,borderRadius:0,stack:'a'},
+  {label:'Critical',data:[0,2,3,4,5,6],backgroundColor:'#E24B4A',borderWidth:0,borderRadius:2,stack:'a'}
+]},options:{...co,scales:{x:{...xa},y:{...ya}},plugins:{legend:{display:false},tooltip:{mode:'index'}}}});
+
+new Chart(document.getElementById('vulnChart'),{type:'bar',data:{labels:q6,datasets:[
+  {label:'Legacy (unpatched)',data:[9,10,9,8,8,7],backgroundColor:'#E24B4A',borderWidth:0,borderRadius:2},
+  {label:'Modern (patched)',data:[2,1,1,1,0,0],backgroundColor:'#1D9E75',borderWidth:0,borderRadius:2}
+]},options:{...co,scales:{x:{...xa},y:{...ya,ticks:{...ya.ticks,stepSize:2}}},plugins:{legend:{display:false},tooltip:{mode:'index'}}}});
+
+new Chart(document.getElementById('secHeatmapChart'),{type:'bubble',data:{datasets:[
+  {label:'Critical',data:[{x:4,y:5,r:16},{x:4,y:5,r:12},{x:4,y:4,r:10}],backgroundColor:'rgba(226,75,74,0.65)',borderColor:'#A32D2D',borderWidth:1},
+  {label:'High',data:[{x:3,y:4,r:9},{x:3,y:3,r:7},{x:2,y:4,r:7}],backgroundColor:'rgba(239,159,39,0.65)',borderColor:'#BA7517',borderWidth:1},
+  {label:'Medium',data:[{x:2,y:3,r:6},{x:1,y:3,r:5},{x:2,y:2,r:5}],backgroundColor:'rgba(55,138,221,0.55)',borderColor:'#185FA5',borderWidth:1}
+]},options:{...co,scales:{x:{...xa,min:0,max:6,title:{display:true,text:'Likelihood →',font:{size:10},color:'#888780'}},y:{...ya,min:0,max:6,title:{display:true,text:'← Impact',font:{size:10},color:'#888780'}}},layout:{padding:12}}});
+
+new Chart(document.getElementById('costTrendChart'),{type:'line',data:{labels:['FY23','FY24','FY25','FY26F','FY27F'],datasets:[
+  {label:'Legacy carry',data:[140,162,186,175,120],borderColor:'#E24B4A',borderWidth:2,pointBackgroundColor:'#E24B4A',pointRadius:[3,3,4,2,2],tension:.35,fill:false,borderDash:[0]},
+  {label:'Modern platforms',data:[60,90,186,240,290],borderColor:'#1D9E75',borderWidth:2,borderDash:[5,4],pointBackgroundColor:'#1D9E75',pointRadius:[3,3,4,2,2],tension:.35,fill:false}
+]},options:{...co,scales:{x:{...xa},y:{...ya,ticks:{...ya.ticks,callback:function(v){return 'R'+v+'M';}}}}}});
+
+new Chart(document.getElementById('costBreakdownChart'),{type:'bar',data:{labels:['SAP ERP','WMS','SAP FC','Middleware','Reporting','Network','IAM','File srv','Other'],datasets:[{data:[78,22,18,14,9,8,7,6,24],backgroundColor:['#E24B4A','#EF9F27','#EF9F27','#EF9F27','#EF9F27','#378ADD','#378ADD','#378ADD','#888780'],borderWidth:0,borderRadius:3}]},options:{...co,scales:{x:{...xa},y:{...ya,ticks:{...ya.ticks,callback:function(v){return 'R'+v+'M';}}}}}});
+
+new Chart(document.getElementById('auditTrendChart'),{type:'line',data:{labels:q6,datasets:[{label:'Legacy closure rate',data:[68,65,64,63,62,61],borderColor:'#E24B4A',borderWidth:2,pointBackgroundColor:'#E24B4A',pointRadius:[3,3,3,3,3,5],tension:.35,fill:true,backgroundColor:'rgba(226,75,74,0.07)'}]},options:{...co,scales:{x:{...xa},y:{...ya,min:55,max:75,ticks:{...ya.ticks,callback:function(v){return v+'%';}}}}}});
+
+new Chart(document.getElementById('findingsSevChart'),{type:'doughnut',data:{labels:['Critical 2','High 4','Medium 2'],datasets:[{data:[2,4,2],backgroundColor:['#E24B4A','#EF9F27','#378ADD'],borderWidth:0,hoverOffset:3}]},options:{...co,cutout:'60%'}});
+</script>
